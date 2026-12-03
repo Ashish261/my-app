@@ -24,7 +24,7 @@ export class Home implements AfterViewInit, OnDestroy {
   public isHeartBursting = false;
   public isLoveMessageVisible = false;
   public readonly burstAngles = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
-  public arrowTransform = 'translate(-50%, -50%) rotate(-43deg)';
+  public arrowTransform = 'translate(-75%, -50%) rotate(-70deg)';
   public bowTransform = 'translate(-8%, -50%)';
   public bowStringPath = 'M10 8 L69 68 L110 130';
   @ViewChild('bowSvg')
@@ -35,8 +35,8 @@ export class Home implements AfterViewInit, OnDestroy {
   private heartTarget?: ElementRef<HTMLDivElement>;
   private impactTimeout: number | undefined;
   private resetTimeout: number | undefined;
-  private arrowAngle = (-43 * Math.PI) / 180;
-  private arrowAngleDegrees = -43;
+  private arrowAngle = (-70 * Math.PI) / 180;
+  private arrowAngleDegrees = -70;
   private aimOffsetX = 0;
   private aimOffsetY = 0;
   private activePointerId: number | undefined;
@@ -276,7 +276,7 @@ export class Home implements AfterViewInit, OnDestroy {
   }
 
   private updateArrowTransform() {
-    this.arrowTransform = `translate(calc(-50% + ${this.aimOffsetX + this.arrowDragX}px), calc(-50% + ${this.aimOffsetY + this.arrowDragY}px)) rotate(${this.arrowAngleDegrees}deg)`;
+    this.arrowTransform = `translate(calc(-75% + ${this.aimOffsetX + this.arrowDragX}px), calc(-50% + ${this.aimOffsetY + this.arrowDragY}px)) rotate(${this.arrowAngleDegrees}deg)`;
     if (this.isDrawing && this.bowSvg) {
       const bounds = this.bowSvg.nativeElement.getBoundingClientRect();
       const nockX = Math.max(
@@ -308,7 +308,8 @@ export class Home implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const defaultAngle = (-43 * Math.PI) / 180;
+    const defaultBowAngle = (-43 * Math.PI) / 180;
+    const defaultArrowAngle = (-43 * Math.PI) / 180;
     this.bowTransform = 'translate(-8%, -50%)';
     bow.style.transform = this.bowTransform;
     const baseTransform = bow.getScreenCTM();
@@ -329,7 +330,7 @@ export class Home implements AfterViewInit, OnDestroy {
         heartBounds.top + heartBounds.height / 2 - nock.y,
         heartBounds.left + heartBounds.width / 2 - nock.x
       );
-      const bowRotation = ((angle - defaultAngle) * 180) / Math.PI;
+      const bowRotation = ((angle - defaultBowAngle) * 180) / Math.PI;
       this.bowTransform = `translate(-8%, -50%) rotate(${bowRotation}deg)`;
       bow.style.transform = this.bowTransform;
       const currentTransform = bow.getScreenCTM();
@@ -344,16 +345,18 @@ export class Home implements AfterViewInit, OnDestroy {
       heartBounds.left + heartBounds.width / 2 - nock.x
     );
     this.arrowAngleDegrees = (this.arrowAngle * 180) / Math.PI;
+    const arrowAnchorOffsetX = arrow.offsetWidth / 4;
     this.aimOffsetX =
       nock.x -
       baseNock.x +
+      arrowAnchorOffsetX +
       (arrow.offsetWidth / 2) *
-        (Math.cos(this.arrowAngle) - Math.cos(defaultAngle));
+        (Math.cos(this.arrowAngle) - Math.cos(defaultArrowAngle));
     this.aimOffsetY =
       nock.y -
       baseNock.y +
       (arrow.offsetWidth / 2) *
-        (Math.sin(this.arrowAngle) - Math.sin(defaultAngle));
+        (Math.sin(this.arrowAngle) - Math.sin(defaultArrowAngle));
     this.updateArrowTransform();
     this.changeDetectorRef.markForCheck();
   }
