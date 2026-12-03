@@ -60,4 +60,38 @@ describe('App', () => {
     heart?.remove();
     fixture.destroy();
   });
+
+  it('continues creating hearts while touch is held and stops on release', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const touchStart = new MouseEvent('pointerdown', {
+      bubbles: true,
+      clientX: 80,
+      clientY: 100,
+    });
+    Object.defineProperties(touchStart, {
+      pointerId: { value: 1 },
+      pointerType: { value: 'touch' },
+    });
+    document.dispatchEvent(touchStart);
+
+    await new Promise((resolve) => window.setTimeout(resolve, 180));
+    const heartsWhileHeld = document.querySelectorAll('.cursor-heart').length;
+    expect(heartsWhileHeld).toBeGreaterThan(1);
+
+    const touchEnd = new MouseEvent('pointerup', { bubbles: true });
+    Object.defineProperties(touchEnd, {
+      pointerId: { value: 1 },
+      pointerType: { value: 'touch' },
+    });
+    document.dispatchEvent(touchEnd);
+
+    const heartsAtRelease = document.querySelectorAll('.cursor-heart').length;
+    await new Promise((resolve) => window.setTimeout(resolve, 180));
+    expect(document.querySelectorAll('.cursor-heart').length).toBe(heartsAtRelease);
+
+    document.querySelectorAll('.cursor-heart').forEach((heart) => heart.remove());
+    fixture.destroy();
+  });
 });
