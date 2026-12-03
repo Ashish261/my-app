@@ -1,3 +1,110 @@
-<!-- <div>
-  <p>home works!</p>
-</div> -->
+<main class="archery-page">
+  <div class="back" aria-hidden="true">
+    <div class="breathing-heart"></div>
+  </div>
+
+  <section
+    class="archery-stage"
+    aria-label="Heart archery game"
+    [class.is-drawing]="isDrawing"
+    [class.is-shooting]="isShooting"
+  >
+    <header class="archery-heading">
+      <h1>Ashish made this, just for you</h1>
+    </header>
+
+    <svg
+      #bowSvg
+      class="bow"
+      viewBox="0 0 140 140"
+      [style.transform]="bowTransform"
+      aria-hidden="true"
+    >
+      <path class="bow-limb" d="M10 8 C6 8 5 12 5 18 L5 104 Q5 113 15 120 L108 130 Q118 131 118 122" />
+      <path class="bow-string" [attr.d]="bowStringPath" />
+      <circle class="bow-nock" cx="69" cy="68" r="5" />
+      <path class="bow-grip" d="M8 119 L22 107" />
+    </svg>
+
+    <button
+      #arrowHandle
+      class="arrow"
+      type="button"
+      aria-label="Pull the arrow back and release to shoot the heart"
+      [disabled]="isShooting"
+      [class.dragging]="isDrawing"
+      [class.flying]="isShooting"
+      [class.is-hidden]="isHeartBursting || isLoveMessageVisible"
+      [style.transform]="arrowTransform"
+      (pointerdown)="beginArrowDrag($event)"
+      (pointermove)="moveArrow($event)"
+      (pointerup)="releaseArrow($event)"
+      (pointercancel)="cancelArrowDrag($event)"
+      (keydown)="onArrowKeyDown($event)"
+      (keyup)="onArrowKeyUp($event)"
+    >
+      <span class="arrow-feather arrow-feather-top"></span>
+      <span class="arrow-feather arrow-feather-bottom"></span>
+      <span class="arrow-shaft"></span>
+      <span class="arrow-head"></span>
+    </button>
+
+    <div
+      #heartTarget
+      class="heart-target"
+      [class.piercing]="isHeartPiercing"
+      [class.bursting]="isHeartBursting"
+    >
+      <svg
+        class="heart-art"
+        viewBox="0 0 220 210"
+        role="img"
+        aria-label="Three-dimensional pink heart target"
+      >
+        <defs>
+          <radialGradient id="heart-face" cx="34%" cy="24%" r="80%">
+            <stop offset="0" stop-color="#ffb5cc" />
+            <stop offset="0.48" stop-color="#fb528d" />
+            <stop offset="0.82" stop-color="#e8145b" />
+            <stop offset="1" stop-color="#a70942" />
+          </radialGradient>
+          <linearGradient id="heart-gloss" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          class="heart-depth"
+          d="M110 197 C90 178 18 132 15 79 C12 34 66 13 110 57 C154 13 208 34 205 79 C202 132 130 178 110 197Z"
+        />
+        <path
+          class="heart-face"
+          d="M110 188 C90 169 18 123 15 70 C12 25 66 4 110 48 C154 4 208 25 205 70 C202 123 130 169 110 188Z"
+        />
+        <path
+          class="heart-glint"
+          d="M43 54 C56 28 82 28 101 45 C85 42 68 54 57 77 C49 72 45 64 43 54Z"
+        />
+      </svg>
+    </div>
+
+    @if (isHeartBursting) {
+      <div class="burst-particles" aria-hidden="true">
+        @for (angle of burstAngles; track angle) {
+          <span
+            class="burst-particle"
+            [style.--particle-angle]="angle + 'deg'"
+          ></span>
+        }
+      </div>
+    }
+
+    @if (isLoveMessageVisible) {
+      <p class="love-message" role="status" aria-live="polite">I love you</p>
+    }
+
+    <p class="instruction" aria-live="polite">
+      {{ isHeartBursting ? 'Direct hit!' : isDrawing ? 'LET GO TO SHOOT' : 'PULL & LET GO' }}
+    </p>
+  </section>
+</main>

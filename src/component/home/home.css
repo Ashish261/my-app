@@ -1,0 +1,411 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.archery-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: block;
+  gap: 0;
+  padding: 0;
+  color: #773a4d;
+  background-color: transparent;
+  background:
+    radial-gradient(ellipse at 52% 31%, rgb(255 207 220 / 62%), transparent 32%),
+    linear-gradient(160deg, #fff8f1 0%, #fff2f0 58%, #ffe1d3 100%);
+  isolation: isolate;
+}
+
+.back {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  pointer-events: none;
+  animation: background-breathe 3.2s ease-in-out infinite;
+}
+
+.breathing-heart {
+  position: relative;
+  width: min(68vw, 520px);
+  aspect-ratio: 1;
+  transform: rotate(-45deg);
+  border-radius: 12%;
+  background: #ffdce7;
+  opacity: 0.2;
+  animation: heart-breathe 3.2s ease-in-out infinite;
+}
+
+.breathing-heart::before,
+.breathing-heart::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+.breathing-heart::before {
+  top: -50%;
+  left: 0;
+}
+
+.breathing-heart::after {
+  top: 0;
+  left: 50%;
+}
+
+.archery-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.archery-page > .back {
+  position: absolute;
+  z-index: -1;
+}
+
+.archery-page > .archery-stage {
+  z-index: auto;
+  max-width: none;
+}
+
+.archery-heading {
+  position: absolute;
+  top: clamp(2rem, 7vh, 3.5rem);
+  right: 1rem;
+  left: 1rem;
+  text-align: center;
+}
+
+.archery-heading h1 {
+  margin: 0;
+  color: #914657;
+  font-size: clamp(1.05rem, 3.5vw, 1.65rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: lowercase;
+}
+
+.bow {
+  position: absolute;
+  top: 75.5%;
+  left: 11.5%;
+  width: clamp(80px, 8.5vw, 122px);
+  height: clamp(84px, 15vh, 120px);
+  overflow: visible;
+  transform: translate(-8%, -50%);
+}
+
+.bow-limb {
+  fill: none;
+  stroke: #59413c;
+  stroke-linecap: round;
+  stroke-width: 4.5;
+}
+
+.bow-string {
+  fill: none;
+  stroke: #88746c;
+  stroke-width: 1.6;
+  transition: d 180ms ease;
+}
+
+.bow-nock {
+  fill: #fff3ec;
+  stroke: #59413c;
+  stroke-width: 2;
+}
+
+.bow-grip {
+  fill: none;
+  stroke: #51332e;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(75.5% - clamp(16.4px, 2.44vw, 24px));
+  left: calc(11.5% + clamp(49px, 5.3vw, 76px));
+  z-index: 2;
+  display: block;
+  width: clamp(48px, 5vw, 70px);
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.35, 1);
+}
+
+.arrow.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.arrow.flying {
+  cursor: default;
+  transition: transform 680ms cubic-bezier(0.2, 0.7, 0.35, 1);
+}
+
+.arrow.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid #a74862;
+  outline-offset: 7px;
+}
+
+.arrow-shaft {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #73503f, #d7ad73);
+}
+
+.arrow-head {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 10px;
+  height: 8px;
+  background: #e2bf83;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arrow-feather {
+  position: absolute;
+  left: 0;
+  width: 11px;
+  height: 4px;
+  border-radius: 100% 0;
+  background: #d34b69;
+}
+
+.arrow-feather-top {
+  top: 1px;
+}
+
+.arrow-feather-bottom {
+  bottom: 1px;
+  transform: rotate(180deg);
+}
+
+.heart-target {
+  position: absolute;
+  top: 30%;
+  left: 52%;
+  width: clamp(140px, 19vw, 210px);
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+
+.heart-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 13px 15px rgb(179 26 76 / 28%));
+  animation: target-float 2.7s ease-in-out infinite;
+}
+
+.heart-depth {
+  fill: #a70a40;
+}
+
+.heart-face {
+  fill: url(#heart-face);
+  stroke: #c30e4c;
+  stroke-width: 2;
+}
+
+.heart-glint {
+  fill: url(#heart-gloss);
+}
+
+.heart-target.piercing {
+  animation: heart-pierce 320ms ease-in-out forwards;
+}
+
+.heart-target.piercing .heart-art {
+  animation: none;
+}
+
+.heart-target.bursting {
+  animation: heart-hit 260ms ease-in forwards;
+}
+
+.heart-target.bursting .heart-art {
+  animation: none;
+}
+
+.burst-particles {
+  position: absolute;
+  top: 30%;
+  left: 52%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.burst-particle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px 70%;
+  background: hsl(calc(var(--particle-angle) + 330deg) 78% 57%);
+  animation: particle-burst 800ms cubic-bezier(0.12, 0.72, 0.3, 1) both;
+  transform: rotate(var(--particle-angle)) translateY(0);
+}
+
+.instruction {
+  position: absolute;
+  right: 1rem;
+  bottom: clamp(1.25rem, 4vh, 2rem);
+  left: 1rem;
+  margin: 0;
+  color: #914657;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.love-message {
+  position: absolute;
+  top: 30%;
+  left: 52%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  color: #d7193f;
+  font-size: clamp(1.6rem, 7vw, 3rem);
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 2px 8px rgb(255 255 255 / 90%);
+  transform: translate(-50%, -50%);
+  animation: love-message-reveal 500ms ease-out both;
+}
+
+@keyframes heart-hit {
+  30% {
+    transform: translate(-50%, -50%) scale(1.16) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.12) rotate(-35deg);
+  }
+}
+
+@keyframes love-message-reveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes heart-pierce {
+  25% {
+    transform: translate(-50%, -50%) scale(0.9, 1.08) rotate(-5deg);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.03, 0.96) rotate(3deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.96) rotate(-2deg);
+  }
+}
+
+@keyframes particle-burst {
+  to {
+    opacity: 0;
+    transform: rotate(var(--particle-angle)) translateY(-92px) scale(0.3);
+  }
+}
+
+@keyframes target-float {
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@keyframes heart-breathe {
+  50% {
+    opacity: 0.34;
+    transform: rotate(-45deg) scale(0.92);
+  }
+}
+
+@keyframes background-breathe {
+  50% {
+    background: #ffeef3;
+  }
+}
+
+@media (max-width: 600px) {
+  .archery-heading {
+    top: 7vh;
+  }
+
+  .bow {
+    top: 75%;
+  }
+
+  .arrow {
+    top: calc(75% - clamp(16.4px, 2.44vw, 24px));
+  }
+
+  .heart-target,
+  .burst-particles {
+    top: 33%;
+  }
+}
+
+@media (max-height: 520px) {
+  .bow {
+    top: 73%;
+  }
+
+  .arrow {
+    top: calc(73% - clamp(16.4px, 2.44vw, 24px));
+  }
+
+  .heart-target,
+  .burst-particles {
+    top: 34%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
